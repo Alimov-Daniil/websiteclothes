@@ -1,5 +1,25 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Робимо другу ідентичну половину стрічки. Це прибирає порожній проміжок
+  // наприкінці й забезпечує непомітне повторення анімації.
+  const tickerTrack = document.querySelector('.category-ticker-track');
+  if (tickerTrack && !tickerTrack.dataset.loopReady) {
+    const originalCards = Array.from(tickerTrack.children);
+    originalCards.forEach((card) => tickerTrack.appendChild(card.cloneNode(true)));
+    tickerTrack.dataset.loopReady = 'true';
+  }
+
+  // Картки з рухомої стрічки й блоку категорій ведуть до вже наявного фільтра каталогу.
+  document.querySelectorAll('[data-catalog-category]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const select = document.getElementById('filterCategory');
+      if (!select) return;
+      select.value = card.dataset.catalogCategory;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
   // ============================================================
   // 1. МОБІЛЬНЕ МЕНЮ (БУРГЕР)
   // ============================================================
@@ -147,6 +167,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Єдиний довідник каталогу. Кожен товар має стать і тип — фільтри не
+  // залежать від того, у якому блоці головної сторінки зараз показана картка.
+  const PRODUCT_TAXONOMY = {
+    'tracksuit-terracotta': { gender: 'women', type: 'suits' },
+    'jeans-wide-leg': { gender: 'women', type: 'jeans' },
+    'jacket-oversize': { gender: 'women', type: 'jackets' },
+    'hoodie-minimalist': { gender: 'unisex', type: 'sweaters' },
+    'sweater-soft-wool': { gender: 'women', type: 'sweaters' },
+    'jeans-mom-fit': { gender: 'women', type: 'jeans' },
+    'body-black': { gender: 'women', type: 'dresses' },
+    'sweatshirt-heavy': { gender: 'men', type: 'sweaters' },
+    'denim-jacket-vintage': { gender: 'men', type: 'jackets' },
+    'cargo-pants-olive': { gender: 'men', type: 'jeans' },
+    'leather-jacket-classic': { gender: 'unisex', type: 'jackets' }
+  };
+
+  document.querySelectorAll('.product-card[data-id]').forEach((card) => {
+    const taxonomy = PRODUCT_TAXONOMY[card.dataset.id];
+    if (!taxonomy) return;
+    card.dataset.gender = taxonomy.gender;
+    card.dataset.category = taxonomy.type;
+    card.dataset.productType = taxonomy.type;
+  });
+
   // ============================================================
   // 3. СИНХРОНІЗОВАНИЙ ТАЙМЕР
   // ============================================================
@@ -226,15 +270,11 @@ document.addEventListener('DOMContentLoaded', () => {
       menBtn.classList.remove('active');
       if (womenGroup) womenGroup.style.display = 'block';
       if (menGroup) menGroup.style.display = 'none';
-      const firstPill = womenGroup?.querySelector('.pill-btn[data-filter="all"]');
-      if (firstPill) firstPill.click();
     } else if (gender === 'men') {
       menBtn.classList.add('active');
       womenBtn.classList.remove('active');
       if (menGroup) menGroup.style.display = 'block';
       if (womenGroup) womenGroup.style.display = 'none';
-      const firstPill = menGroup?.querySelector('.pill-btn[data-filter="all"]');
-      if (firstPill) firstPill.click();
     }
 
     if (typeof filterAndSortCatalog === 'function') {
@@ -683,11 +723,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const priceMaxInput = document.getElementById('priceMax');
   const sortPriceSelect = document.getElementById('sortPrice');
   const resetBtn = document.getElementById('resetFilterBtn');
+  const catalogQuickSearch = document.getElementById('catalogQuickSearch');
+  const catalogPositionCount = document.getElementById('catalogPositionCount');
+  const catalogFilterTrigger = document.getElementById('catalogFilterTrigger');
+  const catalogSection = document.getElementById('categories');
+  const catalogFilterOverlay = document.getElementById('catalogFilterOverlay');
+  const closeCatalogFilters = document.getElementById('closeCatalogFilters');
+  const showCatalogResults = document.getElementById('showCatalogResults');
+  const drawerResultCount = document.getElementById('drawerResultCount');
+
+  const closeFilterDrawer = () => {
+    catalogSection?.classList.remove('filters-open');
+    catalogFilterTrigger?.setAttribute('aria-expanded', 'false');
+    catalogFilterOverlay?.setAttribute('aria-hidden', 'true');
+  };
+
+  catalogFilterTrigger?.addEventListener('click', () => {
+    const isOpen = catalogSection.classList.toggle('filters-open');
+    catalogFilterTrigger.setAttribute('aria-expanded', String(isOpen));
+    catalogFilterOverlay?.setAttribute('aria-hidden', String(!isOpen));
+  });
+  closeCatalogFilters?.addEventListener('click', closeFilterDrawer);
+  catalogFilterOverlay?.addEventListener('click', closeFilterDrawer);
+  showCatalogResults?.addEventListener('click', closeFilterDrawer);
+
+  document.querySelectorAll('.drawer-category').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!filterCat) return;
+      filterCat.value = button.dataset.drawerCategory;
+      filterCat.dispatchEvent(new Event('change'));
+    });
+  });
 
   function filterAndSortCatalog() {
     const minVal = parseFloat(priceMinInput?.value) || 0;
     const maxVal = parseFloat(priceMaxInput?.value) || Infinity;
     const selectedCategory = filterCat?.value || 'all';
+    const searchTerm = catalogQuickSearch?.value.trim().toLowerCase() || '';
 
     const activeGroup = document.querySelector('.category-group:not([style*="display: none"])');
     if (!activeGroup) return;
@@ -708,8 +780,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const matchPrice = price >= minVal && price <= maxVal;
       const matchCat = (selectedCategory === 'all' || category === selectedCategory);
+      const matchSearch = !searchTerm || card.innerText.toLowerCase().includes(searchTerm);
 
-      if (matchPrice && matchCat) {
+      if (matchPrice && matchCat && matchSearch) {
         card.classList.remove('hidden-card');
         visibleCount++;
       } else {
@@ -740,12 +813,21 @@ document.addEventListener('DOMContentLoaded', () => {
         activeCarousel.classList.remove('centered');
       }
     }
+    if (catalogPositionCount) catalogPositionCount.textContent = `${visibleCount} ПОЗИЦІЙ`;
+    if (drawerResultCount) drawerResultCount.textContent = visibleCount;
+    document.querySelectorAll('.drawer-category').forEach((button) => {
+      const category = button.dataset.drawerCategory;
+      const categoryCount = category === 'all' ? cards.length : Array.from(cards).filter((card) => card.dataset.category === category).length;
+      button.querySelector('small').textContent = categoryCount;
+      button.classList.toggle('active', category === selectedCategory);
+    });
   }
 
   if (filterCat) filterCat.addEventListener('change', filterAndSortCatalog);
   if (priceMinInput) priceMinInput.addEventListener('input', filterAndSortCatalog);
   if (priceMaxInput) priceMaxInput.addEventListener('input', filterAndSortCatalog);
   if (sortPriceSelect) sortPriceSelect.addEventListener('change', filterAndSortCatalog);
+  if (catalogQuickSearch) catalogQuickSearch.addEventListener('input', filterAndSortCatalog);
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
@@ -762,6 +844,7 @@ document.addEventListener('DOMContentLoaded', () => {
       filterAndSortCatalog();
     });
   }
+  filterAndSortCatalog();
   // ============================================================
   // 12. ПОШУК ТОВАРІВ ПО САЙТУ
   // ============================================================
