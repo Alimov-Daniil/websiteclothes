@@ -316,6 +316,83 @@ body.pdp-body .mobile-burger-btn span {
   font-weight: 600;
 }
 
+/* ============================================================
+   ОНОВЛЕНИЙ ВІЗУАЛ КАТЕГОРІЙ ТА КАТАЛОГУ
+   ============================================================ */
+.discovery-strip { background:#1d2021; color:#f3f0e9; padding:58px 0 48px; overflow:hidden; }
+.discovery-heading { max-width:1240px; padding:0 20px; margin:0 auto 28px; position:relative; }
+.discovery-heading p { color:#adafae; font-size:11px; font-weight:700; letter-spacing:.14em; margin-bottom:6px; }
+.discovery-heading h2 { margin:0; font-size:clamp(28px,4vw,52px); line-height:1; letter-spacing:-.04em; }
+.discovery-heading span { position:absolute; right:20px; bottom:4px; color:#979b9a; font-size:12px; }
+.category-ticker { width:100%; overflow:hidden; }
+.category-ticker-track { display:flex; gap:14px; width:max-content; animation:categoryTicker 34s linear infinite; padding:0; }
+.category-ticker:hover .category-ticker-track { animation-play-state:paused; }
+.ticker-card { width:270px; height:172px; padding:0; border:0; border-radius:13px; overflow:hidden; background:#333; position:relative; cursor:pointer; flex:0 0 auto; text-align:left; color:#fff; }
+.ticker-card::after,.visual-category::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.04) 70%); }
+.ticker-card img,.visual-category img { width:100%; height:100%; object-fit:cover; filter:grayscale(1); transition:filter .3s ease,transform .35s ease; }
+.ticker-card span,.visual-category span { position:absolute; z-index:1; left:17px; bottom:14px; display:flex; flex-direction:column; gap:2px; }
+.ticker-card strong { font-size:18px; line-height:1; text-transform:lowercase; }.ticker-card small,.visual-category small { color:#d6d6d2; font-size:11px; }
+.ticker-card:hover img,.visual-category:hover img { filter:grayscale(.15); transform:scale(1.06); }
+/* Рух на рівно одну копію набору карток: кадр завершення збігається з початком. */
+@keyframes categoryTicker { to { transform:translateX(calc(-50% - 7px)); } }
+.visual-categories { background:#0e0f10; padding:18px max(20px,calc((100% - 1240px)/2)); display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
+.visual-category { height:174px; padding:0; position:relative; overflow:hidden; border:0; border-radius:15px; background:#242628; color:white; cursor:pointer; text-align:left; }
+.visual-category b { font-size:20px; line-height:1; }.visual-category.sale b { font-size:26px; letter-spacing:.08em; color:#fff4e8; }
+
+#categories { background:#1a1c1e; color:#f1efe9; padding-top:70px !important; padding-bottom:70px !important; }
+#categories .section-header { text-align:left; border-bottom:1px solid #3a3d3f; padding-bottom:22px; margin-bottom:24px; }
+#categories .section-title { font-size:clamp(42px,7vw,82px); line-height:.9; letter-spacing:-.06em; margin-bottom:16px; text-transform:uppercase; }
+#categories .section-subtitle { color:#a4a8a6; }
+#categories .catalog-filter-container { max-width:1240px; margin:0 auto 25px; padding:0 20px; }
+#categories .catalog-filter-bar { border-radius:0; background:transparent; border-top:1px solid #414548; border-bottom:1px solid #414548; border-left:0; border-right:0; padding:15px 0; }
+#categories .filter-select,#categories .price-inputs input { border-radius:0; background:#282b2d; }
+#categories .btn-secondary { border-radius:0; padding:9px 0; border:0; text-decoration:underline; text-underline-offset:4px; }
+#categories .gender-switch { justify-content:flex-start; gap:8px; margin:0 auto 18px; }
+#categories .switch-btn,#categories .pill-btn { border-radius:0; background:transparent; color:#e9e7e2; border:1px solid #515558; font-size:12px; letter-spacing:.04em; }
+#categories .switch-btn.active,#categories .pill-btn.active,#categories .pill-btn:hover { background:#f1eee8; color:#191b1d; border-color:#f1eee8; }
+#categories .categories-pills { justify-content:flex-start; margin-bottom:15px; }
+#categories .carousel-wrapper .products-carousel { padding-top:10px; }
+#categories .carousel-wrapper .products-carousel .product-card { border-radius:0; background:#25282a; box-shadow:none; }
+#categories .carousel-wrapper .products-carousel .product-card:hover { transform:translateY(-4px); }
+#categories .product-image { height:365px; }.product-info-dark { background:#25282a; }.buy-pill-btn { border-radius:0; }
+@media (max-width:768px) { .discovery-heading span { position:static; display:block; margin-top:12px; }.visual-categories { grid-template-columns:repeat(2,1fr); padding:12px; gap:10px; }.visual-category { height:145px; }.visual-category b { font-size:16px; }.visual-category.sale b { font-size:19px; } #categories .catalog-filter-bar { align-items:stretch; }.filter-group { justify-content:space-between; } }
+
+/* Компактна шапка каталогу — за мотивами референсу */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#categories .catalog-header{padding-bottom:16px;margin-bottom:0}
+#categories .catalog-header .section-title{margin:0 0 48px;font-size:clamp(44px,6.6vw,76px)}
+.catalog-tools{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.catalog-tools-left,.catalog-tools-right{display:flex;align-items:center;gap:10px}
+.catalog-filter-trigger,.catalog-menu{height:40px;background:transparent;color:#f4f1eb;border:1px solid #e8e4dd;font:600 11px Manrope,Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+.catalog-filter-trigger{padding:0 16px}.catalog-filter-trigger span{font-size:13px;margin-right:8px;color:#b8bbb8}.catalog-menu{width:42px;border-color:transparent;font-size:18px;letter-spacing:0}
+.catalog-position-count{font:11px Oswald,Arial,sans-serif;letter-spacing:.12em;color:#aeb1ae;white-space:nowrap}
+.catalog-search input,.catalog-sort{height:40px;background:#2a2933;border:1px solid #444550;color:#e9e6df;padding:0 13px;font:12px Manrope,Arial,sans-serif;outline:0}.catalog-search input{width:240px}.catalog-search input::placeholder{color:#8f8e98}.catalog-sort{background:#1b1d1f;min-width:151px;font:600 10px Oswald,Arial,sans-serif;letter-spacing:.1em}
+#categories .catalog-filter-container{display:none;margin-top:20px;margin-bottom:24px}#categories.filters-open .catalog-filter-container{display:block}
+#categories.filters-open .catalog-filter-trigger{background:#f0ece5;color:#1a1c1e}
+@media(max-width:760px){#categories .catalog-header .section-title{margin-bottom:28px}.catalog-tools{align-items:stretch;flex-direction:column}.catalog-tools-left,.catalog-tools-right{justify-content:space-between}.catalog-search{flex:1}.catalog-search input{width:100%}.catalog-sort{min-width:0;width:145px}.catalog-menu{display:none}}
+
+/* Бічна шторка фільтрів */
+.catalog-filter-overlay{position:fixed;inset:0;background:rgba(5,6,7,.66);opacity:0;visibility:hidden;transition:.25s;z-index:9000}.catalog-filter-container{position:fixed!important;top:0;right:0;bottom:0;width:min(430px,100vw);margin:0!important;padding:0!important;background:#1b1d1f;z-index:9001;display:flex!important;flex-direction:column;transform:translateX(100%);transition:transform .3s ease;overflow:auto;box-shadow:-18px 0 45px rgba(0,0,0,.4)}
+#categories.filters-open .catalog-filter-container{transform:translateX(0)}#categories.filters-open .catalog-filter-overlay{opacity:1;visibility:visible}
+.filter-drawer-head{display:flex;justify-content:space-between;align-items:center;padding:23px 25px;border-bottom:1px solid #3d4142}.filter-drawer-head h3{margin:0;font-size:20px;letter-spacing:.04em}.filter-drawer-head button{background:transparent;color:#f2eee6;border:0;font-size:31px;line-height:1;cursor:pointer}
+.drawer-gender-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px}.drawer-gender-switch .drawer-gender{padding:11px 7px;border-radius:0;background:transparent;color:#e9e7e2;border:1px solid #515558;font:600 10px Oswald,Arial,sans-serif;letter-spacing:.06em;cursor:pointer}.drawer-gender-switch .drawer-gender.active{background:#f1eee8;color:#191b1d;border-color:#f1eee8}
+#categories .categories-pills{display:none}
+#categories .catalog-filter-bar{display:block;border:0;padding:25px;flex:1}.catalog-filter-bar .filter-group{display:block;margin-bottom:30px}.catalog-filter-bar h4{font-size:12px;letter-spacing:.11em;margin:0 0 15px;color:#f0ede7}.drawer-native-category{display:none}.drawer-category-list{display:flex;flex-direction:column;gap:2px}.drawer-category{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:10px 9px;background:transparent;border:0;color:#c9ccc9;font:14px Manrope,Arial;cursor:pointer}.drawer-category::before{content:'';width:15px;height:15px;border:1px solid #767a7b;margin-right:11px}.drawer-category.active{color:#fff}.drawer-category.active::before{background:#f2eee6;box-shadow:inset 0 0 0 4px #1b1d1f}.drawer-category small{margin-left:auto;color:#898e8b;font-size:12px}.catalog-filter-bar .price-inputs input{width:calc(50% - 16px);height:42px}.catalog-filter-bar .btn-secondary{margin-top:5px;color:#c7cbc7}.drawer-show-results{display:block;width:100%;margin-top:22px;padding:14px;background:#f0ede7;border:1px solid #f0ede7;color:#17191b;font:700 12px Manrope,Arial;letter-spacing:.09em;cursor:pointer}.drawer-show-results:hover{background:transparent;color:#f0ede7}
+
+/* ============================================================
+   CLOTHES.UA — DESIGN SYSTEM
+   Warm paper / carbon / signal orange. One grid, one card family.
+   ============================================================ */
+:root{--paper:#f4f0ea;--surface:#fffdfa;--ink:#171819;--ink-2:#27292a;--muted:#6d6e6d;--line:#d9d4cc;--signal:#ea4e31;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:72px;--radius:4px}
+body{font-family:Manrope,Arial,sans-serif;background:var(--paper);color:var(--ink);letter-spacing:-.015em}body.pdp-body{background:var(--paper);color:var(--ink)}.container{max-width:1320px;padding-left:32px;padding-right:32px}.header,body.pdp-body .header{height:76px;background:rgba(255,253,250,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.header-container{height:76px}.logo,body.pdp-body .logo{color:var(--ink);font-family:Montserrat,sans-serif;font-size:21px;letter-spacing:-.07em}.nav-list{gap:25px}.nav-list a,body.pdp-body .nav-list a,.action-btn,body.pdp-body .action-btn{color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.01em}.nav-list a:hover,.nav-list a.sale-link{color:var(--signal)}.action-btn .badge{background:var(--signal)}
+.hero-slider{height:min(760px,calc(100vh - 76px));min-height:570px;background:var(--ink)}.slide::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.62),rgba(10,10,10,.05) 70%)}.slide-content{left:max(32px,calc((100% - 1256px)/2));right:auto;top:auto;bottom:112px;transform:none;text-align:left}.slide-title{font-size:clamp(54px,7vw,108px);letter-spacing:-.08em;line-height:.86;text-shadow:none}.hero-promo-bar{left:max(32px,calc((100% - 1256px)/2));bottom:34px;transform:none;width:auto;max-width:none;border-radius:0;background:transparent;backdrop-filter:none;padding:0;gap:25px}.promo-text{font-size:12px;letter-spacing:.08em}.promo-timer{display:none}.promo-btn{border-radius:0;background:var(--signal);color:#fff;padding:12px 18px;font-size:11px;letter-spacing:.06em}.slider-btn{border-radius:0;background:#fff;color:var(--ink);width:46px;height:46px;top:auto;bottom:36px}.prev-btn{left:auto;right:86px}.next-btn{right:32px}
+.section{padding:var(--space-5) 32px}.section-header{text-align:left;margin-bottom:var(--space-4)}.section-title{font-family:Montserrat,sans-serif;font-size:clamp(32px,4vw,58px);letter-spacing:-.07em;line-height:.95}.section-subtitle{color:var(--muted);font-size:14px;max-width:540px;margin-top:14px}.products-grid{gap:18px}.product-card{border-radius:var(--radius);background:var(--surface);box-shadow:none;border:1px solid var(--line)}.product-card:hover{transform:translateY(-2px);box-shadow:none}.product-image{height:420px;background:#e7e1d9}.product-image img{transition:transform .35s ease}.product-card:hover .product-image img{transform:scale(1.025)}.product-info-dark{background:var(--surface);color:var(--ink);padding:15px}.product-title-row,.product-title-row:hover{color:var(--ink);font-size:13px;line-height:1.45}.price-current{color:var(--ink);font-size:16px}.price-old{color:#9b978f}.buy-pill-btn{border-radius:0;border-color:var(--ink);color:var(--ink);padding:8px 14px;font-size:11px}.buy-pill-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.product-tag.discount{background:var(--signal);border-radius:0}.product-tag.new-corner{border-radius:0;background:var(--ink)}
+.divider-banner{height:340px;background:var(--ink)}.divider-banner img{filter:brightness(.72) contrast(1.04)}.footer{background:var(--ink);padding:64px 0 32px}.footer h3,.footer h4{font-family:Montserrat,sans-serif;letter-spacing:-.04em}.footer a:hover{color:#fff}.btn,.btn-primary,.btn-secondary{border-radius:0}.btn-primary{background:var(--signal);color:#fff}.btn-primary:hover{background:#c93c24}.btn-secondary{color:var(--ink);border-color:var(--ink)}
+.discovery-strip{background:var(--ink);padding:86px 0 60px}.discovery-heading{max-width:1320px;padding:0 32px;margin-bottom:34px}.discovery-heading h2{font-family:Montserrat,sans-serif;font-size:clamp(34px,5vw,68px);letter-spacing:-.07em}.category-ticker-track{gap:18px}.ticker-card{border-radius:var(--radius);width:300px;height:206px}.visual-categories{background:var(--paper);padding:72px max(32px,calc((100% - 1256px)/2));gap:18px}.visual-category{height:230px;border-radius:var(--radius)}.visual-category b{font-family:Montserrat,sans-serif;font-size:18px;letter-spacing:-.04em}.visual-category.sale b{font-size:20px}
+#categories{background:var(--paper);color:var(--ink);padding-top:96px!important;padding-bottom:96px!important}#categories .section-header{border-color:var(--line);max-width:1256px}#categories .section-title{color:var(--ink);font-size:clamp(50px,7vw,92px)}#categories .section-subtitle{color:var(--muted)}.catalog-tools{border-top:1px solid var(--line);padding-top:17px}.catalog-filter-trigger{border-color:var(--ink);color:var(--ink);background:transparent}.catalog-filter-trigger span{color:var(--ink)}.catalog-position-count{color:var(--muted)}.catalog-search input{background:var(--surface);border-color:var(--line);color:var(--ink)}.catalog-sort{background:var(--surface);border-color:var(--line);color:var(--ink)}.catalog-menu{color:var(--ink)}#categories .carousel-wrapper .products-carousel{padding:12px 32px 34px;gap:18px}#categories .carousel-wrapper .products-carousel .product-card{border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}#categories .product-image{height:400px}#categories .product-info-dark{background:var(--surface)}.carousel-nav-btn{border-radius:0;background:var(--ink);border:0}.empty-category-msg{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.catalog-filter-container{background:var(--ink)}.filter-drawer-head{border-color:#3a3a3a}.drawer-gender-switch .drawer-gender.active{background:var(--signal);border-color:var(--signal);color:#fff}.drawer-show-results{background:var(--signal);border-color:var(--signal);color:#fff}.drawer-show-results:hover{background:#fff;color:var(--ink);border-color:#fff}.catalog-filter-bar .btn-secondary{color:#fff}.catalog-filter-bar .price-inputs input{border-radius:0;background:#292b2d}.modal-overlay,.cart-modal-overlay,.size-modal-overlay{background:rgba(23,24,25,.82)}
+@media(max-width:768px){.container,.section{padding-left:20px;padding-right:20px}.header,.header-container{height:66px}.nav{top:66px}.hero-slider{min-height:510px;height:calc(100vh - 66px)}.slide-content{left:20px;bottom:95px}.hero-promo-bar{left:20px;bottom:30px}.slider-btn{bottom:30px}.prev-btn{right:74px}.next-btn{right:20px}.product-image,#categories .product-image{height:300px}.visual-categories{padding:32px 20px}.discovery-heading{padding:0 20px}.section{padding-top:56px;padding-bottom:56px}.catalog-tools-right{gap:7px}.catalog-sort{font-size:9px}.catalog-search input{font-size:12px}}
+
 .filter-select {
   background: #24252a;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1860,3 +1937,19 @@ body.pdp-body .mobile-burger-btn span {
   border-color: #f5b700 !important;
   transform: scale(1.02) !important;
 }
+
+/* Не накладаємо підказку на великий заголовок стрічки категорій. */
+.discovery-heading span {
+  position: static !important;
+  display: block;
+  margin-top: 14px;
+  line-height: 1.45;
+}
+
+/* У каталозі картка веде на сторінку товару, окрема кнопка купівлі не потрібна. */
+.buy-pill-btn { display: none !important; }
+.product-bottom-row { justify-content: flex-start; }
+
+/* Більше категорій з реальними фотографіями одягу. */
+.visual-categories { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 768px) { .visual-categories { grid-template-columns: repeat(2, 1fr); } }
