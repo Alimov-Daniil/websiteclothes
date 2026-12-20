@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-type="product" data-radius="soft" data-buttons="solid">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CLOTHES.UA | Модний одяг</title>
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="css/style.css?v=9.0">
 
@@ -15,6 +18,7 @@
   <script src="js/demo-notice.js" defer></script>
 </head>
 <body>
+  <!-- Design system: warm paper, carbon ink, orange-red action. Product: clothing for everyday wear. -->
   <aside class="demo-notice" aria-label="Повідомлення про демоверсію">
     <div><strong>Демонстраційна версія</strong><p>Це демоверсія сайту. Зовнішній вигляд і функціональність можуть відрізнятися від кінцевого продукту.</p></div>
     <button type="button" class="demo-notice-close" aria-label="Закрити повідомлення про демоверсію">Зрозуміло</button>
@@ -90,6 +94,36 @@
       </div>
       <a href="#sales" class="promo-btn">На шопінг</a>
     </div>
+  </section>
+
+  <!-- Швидкий вибір категорії: натисніть картку, щоб відкрити відповідний каталог -->
+  <section class="discovery-strip" aria-label="Швидкий вибір категорії">
+    <div class="discovery-heading">
+      <p>ОБИРАЙ СВІЙ НАСТРІЙ</p>
+      <h2>ОДЯГ НА КОЖНИЙ ВИПАДОК</h2>
+      <span>Стрічка рухається сама — наведіть курсор, щоб призупинити</span>
+    </div>
+    <div class="category-ticker" id="categoryTicker">
+      <div class="category-ticker-track">
+        <button class="ticker-card" data-catalog-category="sweaters"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80" alt="Кофти та худі"><span><strong>кофти та худі</strong><small>м'який casual</small></span></button>
+        <button class="ticker-card" data-catalog-category="jeans"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" alt="Джинси"><span><strong>джинси</strong><small>на кожен день</small></span></button>
+        <button class="ticker-card" data-catalog-category="suits"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Костюми"><span><strong>костюми</strong><small>готовий образ</small></span></button>
+        <button class="ticker-card" data-catalog-category="jackets"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" alt="Куртки"><span><strong>куртки</strong><small>для прохолоди</small></span></button>
+        <button class="ticker-card" data-catalog-category="dresses"><img src="img/top.jpg" alt="Сукні та боді"><span><strong>сукні та боді</strong><small>для особливого дня</small></span></button>
+        <button class="ticker-card" data-catalog-category="sweaters"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=600&q=80" alt="Кофти та худі"><span><strong>кофти та худі</strong><small>м'який casual</small></span></button>
+        <button class="ticker-card" data-catalog-category="jeans"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80" alt="Джинси"><span><strong>джинси</strong><small>на кожен день</small></span></button>
+        <button class="ticker-card" data-catalog-category="suits"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="Костюми"><span><strong>костюми</strong><small>готовий образ</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="visual-categories" aria-label="Основні категорії">
+    <button class="visual-category sale" data-catalog-category="all"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Розпродаж"><span><b>РОЗПРОДАЖ</b><small>спеціальні ціни</small></span></button>
+    <button class="visual-category" data-catalog-category="sweaters"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=80" alt="Одяг"><span><b>ОДЯГ</b><small>кофти та худі</small></span></button>
+    <button class="visual-category" data-catalog-category="jeans"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=80" alt="Джинси"><span><b>ДЖИНСИ</b><small>вільний крій</small></span></button>
+    <button class="visual-category" data-catalog-category="jackets"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80" alt="Куртки"><span><b>КУРТКИ</b><small>нова колекція</small></span></button>
+    <button class="visual-category" data-catalog-category="dresses"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80" alt="Сукні та боді"><span><b>СУКНІ ТА БОДІ</b><small>для особливого дня</small></span></button>
+    <button class="visual-category" data-catalog-category="suits"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Костюми"><span><b>КОСТЮМИ</b><small>готові образи</small></span></button>
   </section>
 
   <!-- Блок 1: Нові надходження -->
@@ -195,17 +229,48 @@
 
   <!-- Блок 2: Каталог усіх колекцій з панеллю фільтрації та категоріями -->
   <section class="section container" id="categories">
-    <div class="section-header">
-      <h2 class="section-title">Каталог колекцій</h2>
-      <p class="section-subtitle">Обирайте категорію, фільтруйте за ціною або гортайте всю колекцію вліво та вправо</p>
+    <div class="section-header catalog-header">
+      <h2 class="section-title">КАТАЛОГ</h2>
+      <div class="catalog-tools">
+        <div class="catalog-tools-left">
+          <button class="catalog-filter-trigger" id="catalogFilterTrigger" type="button" aria-expanded="false"><span>☰</span> ФІЛЬТРИ</button>
+          <span class="catalog-position-count" id="catalogPositionCount">12 ПОЗИЦІЙ</span>
+        </div>
+        <div class="catalog-tools-right">
+          <label class="catalog-search"><span class="sr-only">Пошук за назвою</span><input type="search" id="catalogQuickSearch" placeholder="Пошук за назвою"></label>
+          <select id="sortPrice" class="catalog-sort" aria-label="Сортування">
+            <option value="default">СПЕРШУ ПОПУЛЯРНІ</option>
+            <option value="asc">СПЕРШУ ДЕШЕВШІ</option>
+            <option value="desc">СПЕРШУ ДОРОЖЧІ</option>
+          </select>
+          <button class="catalog-menu" type="button" aria-label="Меню">☰</button>
+        </div>
+      </div>
     </div>
 
-    <!-- Перенесена панель фільтрації та сортування в каталог -->
+    <div class="catalog-filter-overlay" id="catalogFilterOverlay" aria-hidden="true"></div>
+    <!-- Бічна панель фільтрів: доступні лише категорії, що є у твоєму каталозі -->
     <div class="catalog-filter-container">
+      <div class="filter-drawer-head"><h3>ФІЛЬТРИ</h3><button id="closeCatalogFilters" type="button" aria-label="Закрити фільтри">×</button></div>
       <div class="catalog-filter-bar">
+        <div class="filter-group drawer-gender-group">
+          <h4>ДЛЯ КОГО</h4>
+          <div class="drawer-gender-switch">
+            <button class="switch-btn drawer-gender active" data-gender="women" type="button">ЖІНОЧИЙ ОДЯГ</button>
+            <button class="switch-btn drawer-gender" data-gender="men" type="button">ЧОЛОВІЧИЙ ОДЯГ</button>
+          </div>
+        </div>
         <div class="filter-group">
-          <label for="filterCategory">Категорія:</label>
-          <select id="filterCategory" class="filter-select">
+          <h4>КАТЕГОРІЯ</h4>
+          <div class="drawer-category-list" id="drawerCategoryList">
+            <button type="button" class="drawer-category active" data-drawer-category="all">Усі товари <small></small></button>
+            <button type="button" class="drawer-category" data-drawer-category="sweaters">Кофти та худі <small></small></button>
+            <button type="button" class="drawer-category" data-drawer-category="suits">Костюми <small></small></button>
+            <button type="button" class="drawer-category" data-drawer-category="jeans">Джинси та штани <small></small></button>
+            <button type="button" class="drawer-category" data-drawer-category="jackets">Куртки <small></small></button>
+            <button type="button" class="drawer-category" data-drawer-category="dresses">Сукні та боді <small></small></button>
+          </div>
+          <select id="filterCategory" class="filter-select drawer-native-category" aria-label="Категорія">
             <option value="all">Усі категорії</option>
             <option value="sweaters">Кофти та худі</option>
             <option value="suits">Костюми</option>
@@ -216,7 +281,7 @@
         </div>
 
         <div class="filter-group price-filter">
-          <label>Ціна (грн):</label>
+          <h4>ЦІНА, ГРН</h4>
           <div class="price-inputs">
             <input type="number" id="priceMin" placeholder="Від" min="0">
             <span>—</span>
@@ -224,22 +289,9 @@
           </div>
         </div>
 
-        <div class="filter-group">
-          <label for="sortPrice">Сортування:</label>
-          <select id="sortPrice" class="filter-select">
-            <option value="default">За замовчуванням</option>
-            <option value="asc">Від дешевших до дорогих</option>
-            <option value="desc">Від дорогих до дешевших</option>
-          </select>
-        </div>
-
-        <button class="btn btn-secondary" id="resetFilterBtn">Скинути</button>
+        <button class="btn btn-secondary" id="resetFilterBtn">СКИНУТИ</button>
+        <button class="drawer-show-results" id="showCatalogResults" type="button">ПОКАЗАТИ <span id="drawerResultCount">0</span></button>
       </div>
-    </div>
-
-    <div class="gender-switch">
-      <button class="switch-btn active" data-gender="women">Жіночий одяг</button>
-      <button class="switch-btn" data-gender="men">Чоловічий одяг</button>
     </div>
 
     <!-- Жіночий розділ -->
@@ -386,6 +438,19 @@
                 </div>
                 <button class="buy-pill-btn" data-id="body-black">Купити</button>
               </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-id="hoodie-minimalist" data-category="sweaters">
+            <a href="product.html?id=hoodie-minimalist" class="product-card-link">
+              <div class="product-image">
+                <span class="product-tag discount">-30%</span>
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85" alt="Худі Minimalist Cotton">
+              </div>
+            </a>
+            <div class="product-info-dark">
+              <a href="product.html?id=hoodie-minimalist" class="product-title-row">Худі Minimalist Cotton оверсайз, 552H1200</a>
+              <div class="product-bottom-row"><div class="price-box"><span class="price-current">2 150 грн</span><span class="price-old">3 100 грн</span></div></div>
             </div>
           </div>
 
@@ -569,6 +634,32 @@
           </div>
         </div>
       </div>
+
+      <div class="product-card" data-id="hoodie-minimalist" data-category="sweaters">
+        <a href="product.html?id=hoodie-minimalist" class="product-card-link">
+          <div class="product-image">
+            <span class="product-tag discount">-30%</span>
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85" alt="Худі Minimalist Cotton">
+          </div>
+        </a>
+        <div class="product-info-dark">
+          <a href="product.html?id=hoodie-minimalist" class="product-title-row">Худі Minimalist Cotton оверсайз, 552H1200</a>
+          <div class="product-bottom-row"><div class="price-box"><span class="price-current">2 150 грн</span><span class="price-old">3 100 грн</span></div></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-id="jeans-wide-leg" data-category="jeans">
+        <a href="product.html?id=jeans-wide-leg" class="product-card-link">
+          <div class="product-image">
+            <span class="product-tag discount">-45%</span>
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85" alt="Джинси Wide-Leg Dark Grey">
+          </div>
+        </a>
+        <div class="product-info-dark">
+          <a href="product.html?id=jeans-wide-leg" class="product-title-row">Джинси Wide-Leg Dark Grey, вільний крій, 102R5501</a>
+          <div class="product-bottom-row"><div class="price-box"><span class="price-current">1 890 грн</span><span class="price-old">2 650 грн</span></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -602,6 +693,45 @@
             </div>
             <button class="buy-pill-btn" data-id="body-black">Купити</button>
           </div>
+        </div>
+      </div>
+
+      <div class="product-card" data-id="tracksuit-terracotta" data-category="suits">
+        <a href="product.html?id=tracksuit-terracotta" class="product-card-link">
+          <div class="product-image">
+            <span class="product-tag discount">-69%</span>
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85" alt="Трикотажний костюм теракотовий">
+          </div>
+        </a>
+        <div class="product-info-dark">
+          <a href="product.html?id=tracksuit-terracotta" class="product-title-row">Костюм трикотажний жіночий, колір теракотовий, 244R9137</a>
+          <div class="product-bottom-row"><div class="price-box"><span class="price-current">1 199 грн</span><span class="price-old">3 839 грн</span></div></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-id="sweater-soft-wool" data-category="sweaters">
+        <a href="product.html?id=sweater-soft-wool" class="product-card-link">
+          <div class="product-image">
+            <span class="product-tag discount">-25%</span>
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=700&q=85" alt="В'язаний светр Soft Wool">
+          </div>
+        </a>
+        <div class="product-info-dark">
+          <a href="product.html?id=sweater-soft-wool" class="product-title-row">В'язаний светр Soft Wool, пудровий відтінок, 881W320</a>
+          <div class="product-bottom-row"><div class="price-box"><span class="price-current">1 650 грн</span><span class="price-old">2 200 грн</span></div></div>
+        </div>
+      </div>
+
+      <div class="product-card" data-id="jacket-oversize" data-category="jackets">
+        <a href="product.html?id=jacket-oversize" class="product-card-link">
+          <div class="product-image">
+            <span class="product-tag discount">-23%</span>
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85" alt="Куртка оверсайз">
+          </div>
+        </a>
+        <div class="product-info-dark">
+          <a href="product.html?id=jacket-oversize" class="product-title-row">Куртка оверсайз з водовідштовхувальним покриттям, 305J210</a>
+          <div class="product-bottom-row"><div class="price-box"><span class="price-current">3 450 грн</span><span class="price-old">4 500 грн</span></div></div>
         </div>
       </div>
     </div>
